@@ -1,5 +1,7 @@
 # Canvas Bridge
 
+**Live:** https://canvas-bridge-topaz.vercel.app
+
 A hosted [MCP](https://modelcontextprotocol.io) connector that lets anyone add their Canvas LMS account to Claude by pasting one URL. Nothing to install, and **no database**: the server stores nothing about its users.
 
 Ask Claude things like:
@@ -12,7 +14,7 @@ Ask Claude things like:
 ## For students: add it to Claude
 
 1. In Claude, open **Settings → Connectors** and click **Add custom connector**.
-2. Name it **Canvas** and paste the connector URL: `https://<your-deployment>.vercel.app/mcp`
+2. Name it **Canvas** and paste the connector URL: `https://canvas-bridge-topaz.vercel.app/mcp`
 3. Click **Connect**. On the page that opens, enter your Canvas web address (for example `canvas.yourschool.edu`) and a Canvas access token.
 
 To get a token: in Canvas, click your profile picture → **Settings** → **Approved Integrations** → **+ New Access Token**.
