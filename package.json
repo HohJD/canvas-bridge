@@ -1,0 +1,30 @@
+{
+  "name": "canvas-bridge",
+  "version": "1.0.0",
+  "description": "Hosted Canvas LMS connector for Claude: add one URL, sign in with a Canvas token, nothing stored server-side",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node --env-file=.env dist/server.js",
+    "icons": "node scripts/build-icons.mjs",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "undici": "^6.29.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.0.0",
+    "sharp": "^0.34.4",
+    "typescript": "^5.9.3"
+  }
+}
