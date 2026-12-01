@@ -107,6 +107,13 @@ export function createApp() {
       if (!res.headersSent) res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal error' }, id: null });
     }
   });
+  // Someone opened the connector URL in a browser: explain how to use it instead of showing JSON.
+  // MCP clients never ask for text/html, so this does not change what Claude sees.
+  app.get('/mcp', (req, res, next) => {
+    const accept = req.headers.accept ?? '';
+    if (!accept.includes('text/html') || accept.includes('text/event-stream')) return next();
+    res.type('html').send(homePage(mcpUrl.href, true));
+  });
   app.all('/mcp', (_req, res) => {
     res.status(405).set('Allow', 'POST').json({ jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed' }, id: null });
   });

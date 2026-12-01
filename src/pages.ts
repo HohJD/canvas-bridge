@@ -81,9 +81,10 @@ export function messagePage(title: string, message: string): string {
   return layout(`${title} · ${APP_NAME}`, `<div class="card">${brandHeader(title)}<p class="error">${esc(message)}</p></div>`);
 }
 
-export function homePage(mcpUrl: string): string {
+export function homePage(mcpUrl: string, openedConnectorUrl = false): string {
   return layout(`${APP_NAME} · Canvas LMS connector for Claude`, `<div class="card">
 ${brandHeader('Canvas LMS connector for Claude')}
+${openedConnectorUrl ? `<p class="note">This is the connector URL. It doesn't open in a browser: paste it into Claude as shown below.</p>` : ''}
 <p>Ask Claude about your courses, deadlines, rubrics, grades and feedback, straight from your school's Canvas.</p>
 <h2>Add it to Claude</h2>
 <ol>

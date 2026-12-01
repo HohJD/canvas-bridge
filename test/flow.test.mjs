@@ -220,8 +220,12 @@ test('refresh tokens work, but only for their own client', async () => {
   assert.equal((await mcp(fresh.access_token, initialize)).status, 200);
 });
 
-test('/mcp only accepts POST', async () => {
+test('/mcp only accepts POST from MCP clients, and explains itself to browsers', async () => {
   assert.equal((await fetch(`${APP}/mcp`)).status, 405);
+  assert.equal((await fetch(`${APP}/mcp`, { headers: { accept: 'text/event-stream' } })).status, 405);
+  const browser = await fetch(`${APP}/mcp`, { headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
+  assert.equal(browser.status, 200);
+  assert.ok((await browser.text()).includes('paste it into Claude'));
 });
 
 test('outbound guard refuses private addresses at connect time (DNS rebinding)', async () => {
