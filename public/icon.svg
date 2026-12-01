@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Canvas Bridge">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E5583B"/>
+      <stop offset="1" stop-color="#B42E1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#g)"/>
+  <!-- suspension cables -->
+  <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+    <path d="M56 150 Q128 40 200 150" stroke-width="14"/>
+    <path d="M92 109v41M128 95v55M164 109v41" stroke-width="8" opacity=".9"/>
+  </g>
+  <!-- deck and towers -->
+  <rect x="34" y="146" width="188" height="16" rx="8" fill="#FFFFFF"/>
+  <rect x="50" y="160" width="14" height="40" rx="5" fill="#FFFFFF" opacity=".85"/>
+  <rect x="192" y="160" width="14" height="40" rx="5" fill="#FFFFFF" opacity=".85"/>
+</svg>

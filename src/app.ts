@@ -13,7 +13,7 @@ import { open } from './seal.js';
 import { connectPage, homePage, messagePage } from './pages.js';
 
 function publicUrl(): URL {
-  const raw = process.env.PUBLIC_URL
+  const raw = process.env.APP_URL ?? process.env.PUBLIC_URL
     ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined)
     ?? `http://localhost:${process.env.PORT ?? 8787}`;
   const url = new URL(raw);
@@ -24,7 +24,7 @@ function publicUrl(): URL {
 const publicDir = path.join(process.cwd(), 'public');
 const assets: Record<string, { type: string; body: Buffer }> = {};
 for (const [file, type] of [
-  ['favicon.ico', 'image/x-icon'],
+  ['icon.svg', 'image/svg+xml'], ['favicon.ico', 'image/x-icon'],
   ['icon-512.png', 'image/png'], ['apple-touch-icon.png', 'image/png'],
 ] as const) {
   try {
@@ -51,6 +51,17 @@ export function createApp() {
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+
+  // Browsers that land on an old address (e.g. the first *.vercel.app alias) go to the canonical one.
+  // Only HTML page views are redirected; OAuth and MCP requests are left alone.
+  app.use((req, res, next) => {
+    const wantsHtml = (req.headers.accept ?? '').includes('text/html');
+    if (process.env.VERCEL && req.method === 'GET' && wantsHtml && req.hostname !== base.hostname) {
+      res.redirect(301, new URL(req.originalUrl, base).href);
+      return;
+    }
     next();
   });
 

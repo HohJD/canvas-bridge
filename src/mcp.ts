@@ -48,6 +48,7 @@ export function buildMcpServer(client: CanvasClient, iconUrl: string): McpServer
       title: APP_NAME,
       version: '1.0.0',
       icons: [{ src: iconUrl, mimeType: 'image/png', sizes: ['512x512'] }],
+      description: 'Connector for Canvas LMS (independent; not affiliated with Instructure)',
     },
     {
       instructions:

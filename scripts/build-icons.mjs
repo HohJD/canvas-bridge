@@ -1,15 +1,15 @@
-// Renders public/icon-source.png (the connector logo) into the PNG and ICO files that
+// Renders public/icon.svg (the original Canvas Bridge logo) into the PNG and ICO files that
 // browsers and Claude use for the connector icon.
 import sharp from 'sharp';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const source = await readFile(new URL('../public/icon-source.png', import.meta.url));
-const png = size => sharp(source).resize(size, size, { kernel: 'lanczos3' }).png().toBuffer();
+const source = await readFile(new URL('../public/icon.svg', import.meta.url));
+const png = size => sharp(source, { density: 512 }).resize(size, size, { kernel: 'lanczos3' }).png().toBuffer();
 
 await writeFile(new URL('../public/icon-512.png', import.meta.url), await png(512));
-// iOS shows touch icons on an opaque tile, so give that one a white background
+// iOS shows touch icons on an opaque tile, so fill the corners with the logo colour
 await writeFile(new URL('../public/apple-touch-icon.png', import.meta.url),
-  await sharp(source).resize(180, 180).flatten({ background: '#ffffff' }).png().toBuffer());
+  await sharp(source, { density: 512 }).resize(180, 180).flatten({ background: '#B42E1B' }).png().toBuffer());
 
 // favicon.ico holding 16, 32 and 48 px PNG images
 const sizes = [16, 32, 48];

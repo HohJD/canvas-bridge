@@ -225,7 +225,7 @@ test('/mcp only accepts POST from MCP clients, and explains itself to browsers',
   assert.equal((await fetch(`${APP}/mcp`, { headers: { accept: 'text/event-stream' } })).status, 405);
   const browser = await fetch(`${APP}/mcp`, { headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
   assert.equal(browser.status, 200);
-  assert.ok((await browser.text()).includes('paste it into Claude'));
+  assert.ok((await browser.text()).includes('This link is for Claude, not your browser'));
 });
 
 test('outbound guard refuses private addresses at connect time (DNS rebinding)', async () => {
@@ -249,7 +249,7 @@ test('outbound guard refuses private addresses at connect time (DNS rebinding)',
 test('sign-in page warns against links sent by someone else', async () => {
   const client = await (await register()).json();
   const { html } = await startAuthorize(client, pkce().challenge);
-  assert.ok(html.includes('Only continue if you clicked Connect in Claude yourself'));
+  assert.ok(html.includes('Only continue if you just clicked Connect in Claude yourself'));
 });
 
 test('sign-in form is rate limited', async () => {

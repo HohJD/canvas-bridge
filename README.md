@@ -1,6 +1,6 @@
 # Canvas Bridge
 
-**Live:** https://canvas-bridge-topaz.vercel.app
+**Live:** https://canvas-bridge-ox.vercel.app
 
 A hosted [MCP](https://modelcontextprotocol.io) connector that lets anyone add their Canvas LMS account to Claude by pasting one URL. Nothing to install, and **no database**: the server stores nothing about its users.
 
@@ -14,7 +14,7 @@ Ask Claude things like:
 ## For students: add it to Claude
 
 1. In Claude, open **Settings → Connectors** and click **Add custom connector**.
-2. Name it **Canvas** and paste the connector URL: `https://canvas-bridge-topaz.vercel.app/mcp`
+2. Name it **Canvas** and paste the connector URL: `https://canvas-bridge-ox.vercel.app/mcp`
 3. Click **Connect**. On the page that opens, enter your Canvas web address (for example `canvas.yourschool.edu`) and a Canvas access token.
 
 To get a token: in Canvas, click your profile picture → **Settings** → **Approved Integrations** → **+ New Access Token**.
@@ -52,7 +52,7 @@ What's built in:
 - **Only Claude can receive sign-ins.** Client registration only accepts redirect URIs on `claude.ai` / `claude.com` (configurable). This stops anyone from using this sign-in page to phish tokens for their own site.
 - **SSRF protection.** The Canvas address must be public HTTPS (no IPs, `localhost` or internal names). Every outbound connection checks the resolved IP when it connects, so DNS rebinding to private ranges (including cloud metadata `169.254.169.254` and IPv4-mapped IPv6 forms) is refused. Pagination links are only followed on the same Canvas host. File-upload redirects only go back to the Canvas host.
 - **Codes and tokens are bound to the client** that requested them. PKCE (S256) is required, and `redirect_uri` and `resource` must match.
-- **Pages say up front that they are independent** of Instructure and Anthropic, next to the logo.
+- **Pages say up front that they are independent** of Instructure and Anthropic, and use an original logo, not Canvas's.
 - **Pages run no JavaScript.** Strict CSP (`default-src 'none'`), `frame-ancestors 'none'`, `Referrer-Policy: no-referrer` and HSTS. All dynamic text is HTML-escaped.
 - **Rate limits.** The sign-in form allows 10 attempts per 15 minutes per IP, and the SDK limits registration and token requests.
 - **Upload safety.** `upload_file` no longer auto-submits.
@@ -78,13 +78,13 @@ openssl rand -base64 32 | vercel env add SEAL_KEY production
 vercel deploy --prod
 ```
 
-The connector URL is `https://<project>.vercel.app/mcp`. `PUBLIC_URL` defaults to the Vercel production URL. Set it only if you use a custom domain.
+The connector URL is `https://<project>.vercel.app/mcp`. `APP_URL` defaults to the Vercel production URL. Set it to pin a specific domain.
 
 | Variable | |
 |---|---|
 | `SEAL_KEY` | **Required.** 32 random bytes, base64 (`openssl rand -base64 32`). |
 | `SEAL_KEY_PREVIOUS` | Old key, still accepted during a rotation. |
-| `PUBLIC_URL` | Public origin, if not the Vercel production URL. |
+| `APP_URL` | Public origin, e.g. `https://canvas-bridge-ox.vercel.app`. |
 | `CANVAS_HOST_ALLOWLIST` | Only allow these Canvas hosts, e.g. `*.instructure.com,canvas.sbs.ox.ac.uk`. |
 | `ALLOWED_REDIRECT_HOSTS` | OAuth redirect hosts. Default `claude.ai,claude.com`. |
 
@@ -94,11 +94,11 @@ The connector URL is `https://<project>.vercel.app/mcp`. `PUBLIC_URL` defaults t
 cp .env.example .env    # set SEAL_KEY
 npm run dev             # http://localhost:8787
 npm test                # build + end-to-end tests
-npm run icons           # regenerate icons from public/icon-source.png
+npm run icons           # regenerate PNG/ICO icons from public/icon.svg
 ```
 
 ## Credits and trademarks
 
 The Canvas API client and tool definitions come from [lucanardinocchi/canvas-mcp](https://github.com/lucanardinocchi/canvas-mcp) (MIT). They were adapted here for multi-user hosting: a per-request client, SSRF guards, an upload that doesn't auto-submit, and tool annotations.
 
-Canvas and the Canvas logo are trademarks of Instructure, Inc. This project is independent and is not affiliated with or endorsed by Instructure or Anthropic. The logo is used only to identify the service the connector works with. Check Instructure's brand guidelines before using it in a public listing.
+Canvas is a trademark of Instructure, Inc. This project is independent and is not affiliated with or endorsed by Instructure or Anthropic. "Canvas" is used only to describe what the connector works with. The Canvas Bridge logo is original and does not use Instructure's marks.
