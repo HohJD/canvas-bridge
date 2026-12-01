@@ -16,7 +16,8 @@ const styles = `
   main { max-width: 460px; margin: 48px auto; padding: 0 20px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
   header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
-  header img { width:44px; height:44px; border-radius:11px; }
+  header { margin-bottom:8px; } header img { width:44px; height:44px; }
+  .indie { font-size:12px; margin:0 0 18px; }
   h1 { font-size:20px; margin:0; } h2 { font-size:16px; margin:24px 0 8px; }
   p, li { color:var(--muted); } .sub { margin:2px 0 0; font-size:14px; }
   label { display:block; font-weight:600; margin:18px 0 6px; font-size:14px; }
@@ -45,7 +46,8 @@ function layout(title: string, body: string): string {
 }
 
 const brandHeader = (subtitle: string) =>
-  `<header><img src="/bridge.svg" alt=""><div><h1>${esc(APP_NAME)}</h1><p class="sub">${esc(subtitle)}</p></div></header>`;
+  `<header><img src="/icon-512.png" alt=""><div><h1>${esc(APP_NAME)}</h1><p class="sub">${esc(subtitle)}</p></div></header>
+<p class="indie">Independent open-source connector. Not made by or affiliated with Instructure (Canvas) or Anthropic.</p>`;
 
 export function connectPage(opts: {
   pending: string; clientName?: string; redirectHost: string; error?: string; canvasUrl?: string;

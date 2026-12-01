@@ -52,6 +52,7 @@ What's built in:
 - **Only Claude can receive sign-ins.** Client registration only accepts redirect URIs on `claude.ai` / `claude.com` (configurable). This stops anyone from using this sign-in page to phish tokens for their own site.
 - **SSRF protection.** The Canvas address must be public HTTPS (no IPs, `localhost` or internal names). Every outbound connection checks the resolved IP when it connects, so DNS rebinding to private ranges (including cloud metadata `169.254.169.254` and IPv4-mapped IPv6 forms) is refused. Pagination links are only followed on the same Canvas host. File-upload redirects only go back to the Canvas host.
 - **Codes and tokens are bound to the client** that requested them. PKCE (S256) is required, and `redirect_uri` and `resource` must match.
+- **Pages say up front that they are independent** of Instructure and Anthropic, next to the logo.
 - **Pages run no JavaScript.** Strict CSP (`default-src 'none'`), `frame-ancestors 'none'`, `Referrer-Policy: no-referrer` and HSTS. All dynamic text is HTML-escaped.
 - **Rate limits.** The sign-in form allows 10 attempts per 15 minutes per IP, and the SDK limits registration and token requests.
 - **Upload safety.** `upload_file` no longer auto-submits.

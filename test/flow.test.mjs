@@ -259,3 +259,10 @@ test('sign-in form is rate limited', async () => {
   }
   assert.equal(status, 429);
 });
+
+test('pages state they are independent of Instructure', async () => {
+  const client = await (await register()).json();
+  const { html } = await startAuthorize(client, pkce().challenge);
+  assert.ok(html.includes('Not made by or affiliated with Instructure'));
+  assert.ok(html.includes('src="/icon-512.png"'));
+});

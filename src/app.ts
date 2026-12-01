@@ -24,7 +24,7 @@ function publicUrl(): URL {
 const publicDir = path.join(process.cwd(), 'public');
 const assets: Record<string, { type: string; body: Buffer }> = {};
 for (const [file, type] of [
-  ['bridge.svg', 'image/svg+xml'], ['favicon.ico', 'image/x-icon'],
+  ['favicon.ico', 'image/x-icon'],
   ['icon-512.png', 'image/png'], ['apple-touch-icon.png', 'image/png'],
 ] as const) {
   try {
